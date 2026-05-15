@@ -1,0 +1,450 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tailwind v4 + @tailwind: avoid @apply for utilities in this file (parse order). */
+
+:root {
+  color-scheme: dark;
+  /* Lovable-adjacent: deep neutral base, soft violet + sky mesh */
+  --bg-deep: #070708;
+  --bg-mid: #0b0b10;
+  --bg-elevated: #111118;
+  --surface: rgba(255, 255, 255, 0.042);
+  --surface-hover: rgba(255, 255, 255, 0.072);
+  --card: rgba(255, 255, 255, 0.045);
+  --card-elevated: rgba(255, 255, 255, 0.078);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --sidebar-edge: rgba(255, 255, 255, 0.055);
+  --text-primary: #f4f4f8;
+  --text-secondary: rgba(244, 244, 248, 0.8);
+  --text-soft: rgba(228, 228, 235, 0.66);
+  --text-muted: rgba(161, 161, 176, 0.92);
+  --accent: #7c6aed;
+  --accent-bright: #9d8bfc;
+  --accent-2: #38bdf8;
+  --danger: #fb7185;
+  --ring-focus: rgba(157, 139, 252, 0.42);
+  --easing-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-lg: 0.9375rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.375rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    background-color: var(--bg-deep);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-deep);
+    background-image:
+      radial-gradient(ellipse 110% 85% at 50% -18%, rgba(124, 106, 237, 0.14), transparent 52%),
+      radial-gradient(ellipse 55% 42% at 92% 8%, rgba(56, 189, 248, 0.07), transparent 46%),
+      radial-gradient(ellipse 50% 40% at 4% 88%, rgba(124, 106, 237, 0.06), transparent 44%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 48%, #050508 100%);
+    background-attachment: fixed;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background-color: rgba(124, 106, 237, 0.35);
+    color: #fff;
+  }
+}
+
+/* —— Layout primitives —— */
+.creatr-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.creatr-marketing {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .creatr-marketing {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+
+/* —— Forms —— */
+.creatr-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+  margin-bottom: 0.375rem;
+}
+
+.creatr-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding: 0.65rem 0.875rem;
+  transition:
+    border-color 180ms var(--easing-premium),
+    box-shadow 180ms var(--easing-premium),
+    background-color 180ms var(--easing-premium);
+}
+
+.creatr-input::placeholder {
+  color: rgba(161, 161, 170, 0.75);
+}
+
+.creatr-input:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.creatr-input:focus {
+  outline: none;
+  border-color: rgba(157, 139, 252, 0.5);
+  box-shadow: 0 0 0 3px var(--ring-focus);
+}
+
+.creatr-textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.creatr-auth-card {
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    168deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(18, 17, 28, 0.55) 38%,
+    rgba(8, 8, 12, 0.94) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 28px 72px -28px rgba(0, 0, 0, 0.78),
+    0 0 64px -40px rgba(124, 106, 237, 0.18);
+  backdrop-filter: blur(24px) saturate(165%);
+}
+
+/* —— Legacy utility classes (used across pages) —— */
+.aurora {
+  animation: float 10s ease-in-out infinite;
+}
+
+.delay-200 {
+  animation-delay: 1.6s;
+}
+
+.reveal {
+  animation: reveal 640ms var(--easing-premium) both;
+}
+
+.page-shell {
+  animation: page-enter 520ms var(--easing-premium) both;
+}
+
+.glass {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(20px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 1px 0 rgba(0, 0, 0, 0.45);
+  transition:
+    border-color 220ms var(--easing-premium),
+    background-color 220ms var(--easing-premium),
+    transform 280ms var(--easing-premium),
+    box-shadow 280ms var(--easing-premium);
+}
+
+.soft-text {
+  color: var(--text-soft);
+}
+
+.panel-hover:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  box-shadow:
+    0 20px 48px -20px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #fafafa 0%, #e4e4e7 100%);
+  color: #0a0a0b;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 200ms var(--easing-premium),
+    box-shadow 200ms var(--easing-premium),
+    filter 200ms var(--easing-premium);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 12px 32px -8px rgba(0, 0, 0, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg-deep),
+    0 0 0 4px var(--ring-focus),
+    0 1px 0 rgba(255, 255, 255, 0.5) inset;
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    transform 200ms var(--easing-premium),
+    background-color 200ms var(--easing-premium),
+    border-color 200ms var(--easing-premium);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-deep), 0 0 0 4px rgba(113, 113, 122, 0.55);
+}
+
+.creatr-btn-ghost:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring-focus);
+}
+
+.creatr-nav-item {
+  transition:
+    background-color 200ms var(--easing-premium),
+    color 200ms var(--easing-premium),
+    box-shadow 200ms var(--easing-premium),
+    transform 200ms var(--easing-premium);
+}
+
+.creatr-main {
+  letter-spacing: -0.01em;
+}
+
+.status-pulse {
+  position: relative;
+}
+
+.status-pulse::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: #86efac;
+  box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.45);
+  animation: pulse 1.8s ease-out infinite;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 88% 72% at 50% 38%, black 14%, transparent 74%);
+}
+
+.progress-stripes {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.22) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.22) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 20px 20px;
+  animation: stripes 1.25s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .aurora,
+  .reveal,
+  .progress-stripes,
+  .page-shell,
+  .creatr-shimmer-slow,
+  .status-pulse::before {
+    animation: none !important;
+  }
+
+  .glass,
+  .btn-primary,
+  .btn-secondary {
+    transition: none !important;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-14px) scale(1.03);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stripes {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 20px 0;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(134, 239, 172, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(134, 239, 172, 0);
+  }
+}
+
+@keyframes creatr-shimmer-slow {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.creatr-shimmer-slow {
+  animation: creatr-shimmer-slow 8s ease-in-out infinite;
+}
+
+/*
+ * Next.js can inject a short-lived stylesheet: body { display: none } (FOUC).
+ * If the JS bundle fails to load/hydrate (stale .next, chunk errors), the page stays blank.
+ * This rule runs after that tag and restores visibility so HTML + inline-styled content can show.
+ */
+body {
+  display: block !important;
+}
+
+/* Disclosure blocks — creator UI, technical content tucked away */
+.creatr-details > summary {
+  list-style: none;
+}
+.creatr-details > summary::-webkit-details-marker {
+  display: none;
+}
+.creatr-details[open] > summary {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
